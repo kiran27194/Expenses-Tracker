@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">LedgerFlow</string>
+    <string name="nav_ledger">Ledger</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_accounts">Accounts</string>
+    <string name="sign_in_title">LedgerFlow</string>
+    <string name="sign_in_subtitle">Track daily inward and outward cashflow across multiple accounts with separate payment and purchase proofs.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="add_transaction">Add Entry</string>
+    <string name="edit_transaction">Edit Entry</string>
+    <string name="inward">Inward</string>
+    <string name="outward">Outward</string>
+    <string name="payment_proof">Payment Proof</string>
+    <string name="purchase_proof">Purchase Proof</string>
+    <string name="all_accounts">All Accounts</string>
+    <string name="export_pdf">Export PDF</string>
+    <string name="export_csv">Export CSV</string>
+</resources>

@@ -1,0 +1,294 @@
+{
+  "entities": {
+    "Account": {
+      "title": "Account",
+      "description": "Financial account maintained by the user (e.g., Bank, Cash, UPI Wallet, Credit Card)",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the account"
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["BANK", "CASH", "UPI_WALLET", "CREDIT_CARD", "SAVINGS", "OTHER"],
+          "description": "Category of financial account"
+        },
+        "openingBalance": {
+          "type": "number",
+          "description": "Initial balance of the account"
+        },
+        "currencySymbol": {
+          "type": "string",
+          "description": "Currency symbol used for display"
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Accent hex color for the account badge"
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the account is archived"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated"
+        }
+      },
+      "required": ["userId", "name", "accountType", "openingBalance", "currencySymbol", "colorHex", "archived", "createdAt", "updatedAt"]
+    },
+    "LedgerCategory": {
+      "title": "LedgerCategory",
+      "description": "User-managed transaction category for inward, outward, or both directions",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Category display name"
+        },
+        "directionScope": {
+          "type": "string",
+          "enum": ["INWARD", "OUTWARD", "BOTH"],
+          "description": "Whether category applies to INWARD, OUTWARD, or BOTH"
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Accent hex color for charts and chips"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated"
+        }
+      },
+      "required": ["userId", "name", "directionScope", "colorHex", "createdAt", "updatedAt"]
+    },
+    "LedgerTag": {
+      "title": "LedgerTag",
+      "description": "User-managed custom tag that can be attached to inward or outward transactions",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Tag label"
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Accent hex color for the tag pill"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated"
+        }
+      },
+      "required": ["userId", "name", "colorHex", "createdAt", "updatedAt"]
+    },
+    "LedgerTransaction": {
+      "title": "LedgerTransaction",
+      "description": "Daily inward or outward financial transaction linked to an account",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "accountId": {
+          "type": "string",
+          "description": "ID of the parent Account document"
+        },
+        "accountName": {
+          "type": "string",
+          "description": "Denormalized account display name"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["INWARD", "OUTWARD"],
+          "description": "Transaction direction: INWARD (credit/income) or OUTWARD (debit/expense)"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive transaction amount"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short summary or title of the transaction"
+        },
+        "category": {
+          "type": "string",
+          "description": "Transaction category (e.g., Food, Rent, Salary, Supplies)"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Optional list of custom tag names (max 10)"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional detailed remarks"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Optional payment channel (e.g., UPI, NEFT, Cash, Card)"
+        },
+        "counterparty": {
+          "type": "string",
+          "description": "Optional vendor, merchant, or payer name"
+        },
+        "transactionEpochMs": {
+          "type": "integer",
+          "description": "Epoch milliseconds of the transaction date/time"
+        },
+        "yearMonth": {
+          "type": "string",
+          "description": "YYYY-MM string derived from transactionEpochMs for monthly report queries"
+        },
+        "hasPaymentProof": {
+          "type": "boolean",
+          "description": "Whether a separate payment proof is attached"
+        },
+        "hasPurchaseProof": {
+          "type": "boolean",
+          "description": "Whether a separate purchase proof is attached"
+        },
+        "paymentProofId": {
+          "type": "string",
+          "description": "Optional document ID in proofs collection for payment proof"
+        },
+        "purchaseProofId": {
+          "type": "string",
+          "description": "Optional document ID in proofs collection for purchase proof"
+        },
+        "paymentProofName": {
+          "type": "string",
+          "description": "Optional file name for payment proof"
+        },
+        "purchaseProofName": {
+          "type": "string",
+          "description": "Optional file name for purchase proof"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated"
+        }
+      },
+      "required": [
+        "userId",
+        "accountId",
+        "accountName",
+        "type",
+        "amount",
+        "title",
+        "category",
+        "transactionEpochMs",
+        "yearMonth",
+        "hasPaymentProof",
+        "hasPurchaseProof",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TransactionProof": {
+      "title": "TransactionProof",
+      "description": "Separate payment or purchase proof image attachment stored per proof type",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "transactionId": {
+          "type": "string",
+          "description": "ID of the parent LedgerTransaction document"
+        },
+        "proofKind": {
+          "type": "string",
+          "enum": ["PAYMENT", "PURCHASE"],
+          "description": "Whether this attachment is a PAYMENT proof or a PURCHASE proof"
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Original or generated label for the proof image"
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "MIME type (e.g., image/jpeg)"
+        },
+        "imageBase64": {
+          "type": "string",
+          "description": "Compressed JPEG image encoded as Base64"
+        },
+        "byteSize": {
+          "type": "integer",
+          "description": "Encoded payload character/byte length"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated"
+        }
+      },
+      "required": ["userId", "transactionId", "proofKind", "fileName", "mimeType", "imageBase64", "byteSize", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/Account" },
+      "description": "User-owned financial accounts"
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/LedgerCategory" },
+      "description": "User-owned custom transaction categories"
+    },
+    "/users/{userId}/tags/{tagId}": {
+      "schema": { "$ref": "#/entities/LedgerTag" },
+      "description": "User-owned custom transaction tags"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/LedgerTransaction" },
+      "description": "User-owned daily inward and outward transactions"
+    },
+    "/users/{userId}/proofs/{proofId}": {
+      "schema": { "$ref": "#/entities/TransactionProof" },
+      "description": "User-owned payment and purchase proof attachments stored separately"
+    }
+  }
+}
